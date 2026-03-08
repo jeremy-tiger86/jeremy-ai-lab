@@ -1,0 +1,129 @@
+{
+  "project_name": "Gemini_Consulting_Network",
+  "framework": "antigravity",
+  "version": "1.0.1",
+  "settings": {
+    "primary_model": "gemini-3.0-pro",
+    "worker_model": "gemini-3.0-flash",
+    "storage": "github"
+  },
+  "mcp_servers": [
+    {
+      "name": "firebase",
+      "description": "Custom Firebase MCP Server (Firestore Read/Query)",
+      "configuration": {
+        "command": "node",
+        "args": [
+          "/Users/jeremy/Documents/Jeremy AI Lab/mcp-servers/firebase/dist/index.js"
+        ],
+        "env": {
+          "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}"
+        }
+      }
+    },
+    {
+      "name": "figma",
+      "url": "https://www.npmjs.com/package/figma-developer-mcp",
+      "description": "Figma 디자인 데이터 접근 및 분석용",
+      "configuration": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "figma-developer-mcp"
+        ],
+        "env": {
+          "FIGMA_ACCESS_TOKEN": "${FIGMA_ACCESS_TOKEN}"
+        }
+      }
+    },
+    {
+      "name": "notebooklm",
+      "command": "/Users/jeremy/Library/Python/3.9/bin/uvx",
+      "args": [
+        "--from",
+        "notebooklm-mcp-server",
+        "notebooklm-mcp"
+      ],
+      "description": "NotebookLM MCP Server (Requires uvx)",
+      "env": {
+        "NOTEBOOKLM_COOKIES": "${NOTEBOOKLM_COOKIES}"
+      }
+    },
+    {
+      "name": "sequential_thinking",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequential-thinking",
+      "description": "복잡한 문제 해결을 위한 순차적 사고 및 추론 도구",
+      "configuration": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ]
+      }
+    },
+    {
+      "name": "stitch",
+      "url": "https://stitch.googleapis.com/mcp",
+      "description": "디자인 핸드오프 및 레이어 관리용",
+      "configuration": {
+        "serverUrl": "https://stitch.googleapis.com/mcp",
+        "headers": {
+          "X-Goog-Api-Key": "${STITCH_API_KEY}"
+        }
+      }
+    },
+    {
+      "name": "fetch",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "description": "웹 페이지 콘텐츠 전문 수집용",
+      "configuration": {
+        "command": "/Users/jeremy/Library/Python/3.9/bin/uvx",
+        "args": [
+          "mcp-server-fetch"
+        ]
+      }
+    },
+    {
+      "name": "memory",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "description": "장기 기억 및 지식 그래프 구축용",
+      "configuration": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-memory"
+        ]
+      }
+    },
+    {
+      "name": "filesystem",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "description": "보고서 생성 및 로컬 파일 관리용",
+      "configuration": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "/Users/jeremy/Documents/Jeremy AI Lab"
+        ]
+      }
+    }
+  ],
+  "agent_groups": {
+    "research": [
+      "notebooklm",
+      "memory",
+      "fetch"
+    ],
+    "business_validation": [
+      "sequential_thinking",
+      "memory"
+    ],
+    "ui": [
+      "stitch"
+    ],
+    "synthesis": [
+      "memory"
+    ]
+  }
+}
